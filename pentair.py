@@ -45,7 +45,8 @@ CIRCUIT_KEYS = ["SNAME", "STATUS", "SUBTYP"]
 
 # The controller's own settings object, which carries its timezone offset.
 SYSTEM_OBJECT = "_5451"
-SYSTEM_KEYS = ["MODE", "VER", "PROPNAME", "TIMZON", "ZIP"]
+# Not ZIP, LOCX or LOCY: read_state() is published on a public page.
+SYSTEM_KEYS = ["MODE", "VER", "PROPNAME", "TIMZON"]
 
 PUMP_KEYS = ["SNAME", "SUBTYP", "STATUS", "RPM", "GPM", "PWR", "MIN", "MAX", "ALARM"]
 
@@ -227,7 +228,6 @@ def normalize(params: dict, objects: dict) -> dict:
         "pump_watts": _as_float(pump.get("PWR")),
         "pump_alarm": pump.get("ALARM") not in (None, "", "OFF", "ALARM"),
         "utc_offset_hours": _as_float(system.get("TIMZON")),
-        "zip": system.get("ZIP"),
         "circuits": circuits,
     }
 

@@ -92,7 +92,8 @@ def export_weather(out_path: Path):
         print("WX_LAT/WX_LON not set, skipping weather export")
         return None
     forecast = fetch_forecast(lat, lon)
-    payload = {"location": {"lat": lat, "lon": lon}, "days": forecast}
+    # The site is public: never publish the coordinates the forecast was looked up with.
+    payload = {"days": forecast}
     out_path.parent.mkdir(parents=True, exist_ok=True)
     import json
 
